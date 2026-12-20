@@ -292,8 +292,10 @@ bindsym --release $mod+shift+Print exec --no-startup-id flameshot gui \
    # xclip -selection clipboard -t image/png -i $ss_path/$f.png"
 
 # Live zoom: ~/.local/bin/tuxzoom (see README.md#tuxzoom)
-exec --no-startup-id env TUXZOOM_ZOOM_SPEED=1.5 ~/.local/bin/tuxzoom run
+exec --no-startup-id env TUXZOOM_ZOOM_SPEED=1.5 ~/.local/bin/tuxzoom run --keyboard
 bindsym $mod+z exec --no-startup-id ~/.local/bin/tuxzoom toggle
+bindsym --whole-window $mod+button4 exec --no-startup-id ~/.local/bin/tuxzoom in
+bindsym --whole-window $mod+button5 exec --no-startup-id ~/.local/bin/tuxzoom out
 bindsym $mod+Ctrl+z exec --no-startup-id ~/.local/bin/tuxzoom off
 bindsym $mod+Ctrl+equal exec --no-startup-id ~/.local/bin/tuxzoom in
 bindsym $mod+Ctrl+minus exec --no-startup-id ~/.local/bin/tuxzoom out
