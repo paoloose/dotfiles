@@ -21,6 +21,7 @@ See also my [laptop's](https://github.com/paoloose/dotfiles/tree/laptop) branch.
 | launcher      | rofi              |
 | screen locker | betterlockscreen  |
 | status bar    | i3status          |
+| screen zoom   | [tuxzoom](https://github.com/paoloose/tuxzoom) |
 
 ## Setup
 
@@ -120,9 +121,6 @@ sudo keyd reload
 
 # https://github.com/Soft/xcolor
 cargo install xcolor
-
-# Tuxzoom (build from its source directory, see below)
-sudo apt install build-essential libx11-dev libxrender-dev libxcomposite-dev libxfixes-dev libxdamage-dev libudev-dev
 ```
 
 And choose a web browser.
@@ -176,16 +174,6 @@ Thinks you might want to configure:
 
   - For nvidia, see [Nvidia Drivers for Debian](https://wiki.debian.org/NvidiaGraphicsDrivers).
   - For other such as AMD see [Debian graphics card](https://wiki.debian.org/GraphicsCard).
-
-## Tuxzoom
-
-<img src=".assets/tuxzoom.svg" width="108" alt="Tux with a magnifying glass">
-
-I built [Tuxzoom](https://github.com/paoloose/tuxzoom) to magnify the live X11 desktop without freezing it. Hold **$mod** and scroll up or down to zoom directly, even from 1×. **$mod+Z** toggles zoom. The view stays put until the pointer reaches an edge. For keyboard steps use **Super+Ctrl+=** and **Super+Ctrl+−**. Press **Super+Ctrl+Z** to reset zoom and spotlight.
-
-Press **$mod+S** to light the spotlight immediately, even at 1×. Keep both keys down and scroll to resize only the circle. Tap again to turn it off. Turning zoom off fades the spotlight immediately. Use **$mod+Ctrl+S** to show the i3 scratchpad.
-
-From the Tuxzoom source directory, run `make` and `install -Dm755 tuxzoom "$HOME/.local/bin/tuxzoom"`. My [i3 config](.config/i3/config) starts `tuxzoom run --keyboard` at login. For a manual start, run `TUXZOOM_WHEEL_MOD=Mod4 ~/.local/bin/tuxzoom run --keyboard`. To enable gestures, omit `--keyboard` and use the touchpad-only udev rule supplied with Tuxzoom if needed. Set `TUXZOOM_FOCUS_OPACITY=0.65` on the startup line for a lighter spotlight.
 
 ## How to create your own dotfiles repo
 
