@@ -121,10 +121,8 @@ sudo keyd reload
 # https://github.com/Soft/xcolor
 cargo install xcolor
 
-# https://github.com/tsoding/boomer
-sudo apt-get install nim libgl1-mesa-dev libx11-dev libxext-dev libxrandr-dev
-cd ~/repos && git clone https://github.com/tsoding/boomer && nimble build
-mv ./bommer ~/.local/bin
+# Tuxzoom (build from its source directory, see below)
+sudo apt install build-essential libx11-dev libxrender-dev libxcomposite-dev libxfixes-dev libxdamage-dev libudev-dev
 ```
 
 And choose a web browser.
@@ -178,6 +176,16 @@ Thinks you might want to configure:
 
   - For nvidia, see [Nvidia Drivers for Debian](https://wiki.debian.org/NvidiaGraphicsDrivers).
   - For other such as AMD see [Debian graphics card](https://wiki.debian.org/GraphicsCard).
+
+## Tuxzoom
+
+<img src=".assets/tuxzoom.svg" width="108" alt="Tux with a magnifying glass">
+
+I built Tuxzoom to magnify the live X11 desktop without freezing it. Double-tap with three fingers or press **Super+Z**. The view stays put until the pointer reaches an edge. Slide three fingers vertically to adjust zoom, or use **Super+Ctrl+=** and **Super+Ctrl+−**. **Super+Ctrl+Z** returns to normal.
+
+Press **F** while zoomed for a spotlight. With the spotlight on, **Ctrl+Plus**, **Ctrl+Minus** and **Ctrl+wheel** resize the circle instead of zooming the application.
+
+From the Tuxzoom source directory, run `make` and `install -Dm755 tuxzoom "$HOME/.local/bin/tuxzoom"`. My [i3 config](.config/i3/config) starts `tuxzoom run` at login. Run it manually for the current session. Gesture access is optional; use the touchpad-only udev rule supplied with Tuxzoom if needed. Set `TUXZOOM_FOCUS_OPACITY=0.65` on the startup line for a lighter spotlight.
 
 ## How to create your own dotfiles repo
 
