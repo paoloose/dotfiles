@@ -19,11 +19,11 @@ For Arch, I basically replicate my Debian setup functionality and tools.
 
 <img src=".assets/tuxzoom.svg" width="108" alt="Tux with a magnifying glass">
 
-I built [Tuxzoom](https://github.com/paoloose/tuxzoom) to magnify the live X11 desktop without freezing it. Hold **$mod** and scroll up or down to zoom directly, even from 1×. **$mod+Z** toggles zoom. The view stays put until the pointer reaches an edge. On the touchpad, double-tap with three fingers to toggle and slide three fingers vertically to adjust zoom. For keyboard steps use **Super+Ctrl+=** and **Super+Ctrl+−**. **Super+Ctrl+Z** returns to normal.
+I built [Tuxzoom](https://github.com/paoloose/tuxzoom) to magnify the live X11 desktop without freezing it. Hold **$mod** and scroll up or down to zoom directly, even from 1×. Eight wheel notches double zoom at the default speed. **$mod+Z** toggles zoom. The view stays put until the pointer reaches an edge. On the touchpad, double-tap with three fingers to toggle and slide three fingers vertically to adjust zoom. For keyboard steps use **Super+Ctrl+=** and **Super+Ctrl+−**. Press **Super+Ctrl+Z** to reset zoom and spotlight.
 
-Press **F** while zoomed for a spotlight. With the spotlight on, **Ctrl+Plus**, **Ctrl+Minus** and **Ctrl+wheel** resize the circle instead of zooming the application.
+Press **$mod+S** to light the spotlight immediately, even at 1×. Keep both keys down and scroll to resize only the circle. Tap again to turn it off. Turning zoom off fades the spotlight immediately. Use **$mod+Ctrl+S** to show the i3 scratchpad.
 
-From the Tuxzoom source directory, run `make` and `install -Dm755 tuxzoom "$HOME/.local/bin/tuxzoom"`. My [i3 config](.config/i3/config) starts `tuxzoom run` at login. Run it manually for the current session. Gesture access is optional; use the touchpad-only udev rule supplied with Tuxzoom if needed. Set `TUXZOOM_FOCUS_OPACITY=0.65` on the startup line for a lighter spotlight.
+From the Tuxzoom source directory, run `make` and `install -Dm755 tuxzoom "$HOME/.local/bin/tuxzoom"`. My [i3 config](.config/i3/config) starts Tuxzoom at login. For a manual start, use `TUXZOOM_WHEEL_MOD=Mod4 ~/.local/bin/tuxzoom run` so smooth scrolling stays out of the app while Super is held. Gesture access is optional; use the touchpad-only udev rule supplied with Tuxzoom if needed. Set `TUXZOOM_FOCUS_OPACITY=0.65` on the startup line for a lighter spotlight.
 
 ## Setup
 
