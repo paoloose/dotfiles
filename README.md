@@ -19,7 +19,7 @@ For Arch, I basically replicate my Debian setup functionality and tools.
 
 <img src=".assets/tuxzoom.svg" width="108" alt="Tux with a magnifying glass">
 
-I built Tuxzoom to magnify the live X11 desktop without freezing it. Double-tap with three fingers or press **Super+Z**. The view stays put until the pointer reaches an edge. Slide three fingers vertically to adjust zoom, or use **Super+Ctrl+=** and **Super+Ctrl+−**. **Super+Ctrl+Z** returns to normal.
+I built [Tuxzoom](https://github.com/paoloose/tuxzoom) to magnify the live X11 desktop without freezing it. Hold **$mod** and scroll up or down to zoom directly, even from 1×. **$mod+Z** toggles zoom. The view stays put until the pointer reaches an edge. On the touchpad, double-tap with three fingers to toggle and slide three fingers vertically to adjust zoom. For keyboard steps use **Super+Ctrl+=** and **Super+Ctrl+−**. **Super+Ctrl+Z** returns to normal.
 
 Press **F** while zoomed for a spotlight. With the spotlight on, **Ctrl+Plus**, **Ctrl+Minus** and **Ctrl+wheel** resize the circle instead of zooming the application.
 
