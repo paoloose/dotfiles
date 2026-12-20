@@ -219,9 +219,12 @@ bindsym --release $mod+shift+Print exec --no-startup-id flameshot gui \
    # import $ss_path/$f.png &&\
    # xclip -selection clipboard -t image/png -i $ss_path/$f.png"
 
-# -- Screen zoom with https://github.com/tsoding/boomer
-
-bindsym $mod+z exec --no-startup-id boomer
+# Live zoom: ~/.local/bin/tuxzoom (see README.md#tuxzoom)
+exec --no-startup-id env TUXZOOM_ZOOM_SPEED=1.5 ~/.local/bin/tuxzoom run
+bindsym $mod+z exec --no-startup-id ~/.local/bin/tuxzoom toggle
+bindsym $mod+Ctrl+z exec --no-startup-id ~/.local/bin/tuxzoom off
+bindsym $mod+Ctrl+equal exec --no-startup-id ~/.local/bin/tuxzoom in
+bindsym $mod+Ctrl+minus exec --no-startup-id ~/.local/bin/tuxzoom out
 
 # Window capture
 

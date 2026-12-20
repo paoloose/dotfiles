@@ -15,6 +15,16 @@ For Arch, I basically replicate my Debian setup functionality and tools.
 | screen locker | betterlockscreen |
 | status bar    | i3status         |
 
+## Tuxzoom
+
+<img src=".assets/tuxzoom.svg" width="108" alt="Tux with a magnifying glass">
+
+I built Tuxzoom to magnify the live X11 desktop without freezing it. Double-tap with three fingers or press **Super+Z**. The view stays put until the pointer reaches an edge. Slide three fingers vertically to adjust zoom, or use **Super+Ctrl+=** and **Super+Ctrl+−**. **Super+Ctrl+Z** returns to normal.
+
+Press **F** while zoomed for a spotlight. With the spotlight on, **Ctrl+Plus**, **Ctrl+Minus** and **Ctrl+wheel** resize the circle instead of zooming the application.
+
+From the Tuxzoom source directory, run `make` and `install -Dm755 tuxzoom "$HOME/.local/bin/tuxzoom"`. My [i3 config](.config/i3/config) starts `tuxzoom run` at login. Run it manually for the current session. Gesture access is optional; use the touchpad-only udev rule supplied with Tuxzoom if needed. Set `TUXZOOM_FOCUS_OPACITY=0.65` on the startup line for a lighter spotlight.
+
 ## Setup
 
 Read the [Arch installation guide](https://wiki.archlinux.org/title/installation_guide).
