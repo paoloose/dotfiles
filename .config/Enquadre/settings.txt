@@ -1,0 +1,6 @@
+onboarded on
+folder ~/Pictures/Screenshots
+ask-save on
+notifications off
+sound off
+check-updates off

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+version=0.1.22
+archive="enquadre-$version-linux-amd64.tar.xz"
+tmp=$(mktemp -d)
+trap 'rm -r "$tmp"' EXIT HUP INT TERM
+curl -fL "https://github.com/Microck/enquadre/releases/download/v$version/$archive" -o "$tmp/$archive"
+printf '%s  %s\n' 9f0f2dfa36e8341827783e9bbc390f8725e2d475e582d619e5c6ee0347cb65f4 "$tmp/$archive" | sha256sum -c -
+tar -xf "$tmp/$archive" -C "$tmp"
+source_dir="$tmp/enquadre-$version-linux-amd64"
+install -Dm755 "$source_dir/Enquadre" "$HOME/.local/bin/Enquadre"
+install -Dm644 "$source_dir/LICENSE" "$HOME/.local/share/enquadre/LICENSE"
+install -Dm644 "$source_dir/share/icons/hicolor/256x256/apps/dev.micr.enquadre.png" "$HOME/.local/share/icons/hicolor/256x256/apps/dev.micr.enquadre.png"
+mkdir -p "$HOME/.local/share/applications"
+sed "s|^Exec=.*|Exec=$HOME/.local/bin/Enquadre %F|" "$source_dir/share/applications/dev.micr.enquadre.desktop" > "$HOME/.local/share/applications/dev.micr.enquadre.desktop"

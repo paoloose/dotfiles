@@ -1,0 +1,6 @@
+onboarded on
+folder /tmp
+ask-save on
+notifications off
+sound off
+check-updates off
