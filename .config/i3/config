@@ -268,9 +268,9 @@ bindsym $mod+Return exec "kitty"
 # -- Sreenshots
 
 # -- Enquadre --
-bindsym --release Print            exec --no-startup-id env ENQUADRE_SETTINGS_DIR="$HOME/.config/Enquadre-temp" "$HOME/.local/bin/Enquadre" --capture
+bindsym --release Print            exec --no-startup-id env ENQUADRE_SETTINGS_DIR="$HOME/.config/enquadre" "$HOME/.local/bin/Enquadre" --capture
 bindsym --release shift+Print      exec --no-startup-id "$HOME/.local/bin/Enquadre" --capture
-bindsym --release $mod+shift+Print exec --no-startup-id sh -c 'sleep 2.5; ENQUADRE_SETTINGS_DIR="$HOME/.config/Enquadre-temp" "$HOME/.local/bin/Enquadre" --capture'
+bindsym --release $mod+shift+Print exec --no-startup-id sh -c 'sleep 2.5; ENQUADRE_SETTINGS_DIR="$HOME/.config/enquadre" "$HOME/.local/bin/Enquadre" --capture'
 
 # -- with scrot (more powerful) 'sudo apt install scrot' --
 #        (Print) screenshot to ~/Pictures/Screenshots
