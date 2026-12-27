@@ -4,3 +4,4 @@ ask-save on
 notifications off
 sound off
 check-updates off
+after ~/.scripts/enquadre-temp-copy {file}
